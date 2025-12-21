@@ -63,72 +63,65 @@ export const Contact = () => {
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    const error = validateForm();
-    if (error) {
-      toast({
-        title: "Validation Error",
-        description: error,
-        variant: "destructive",
-      });
-      return;
+  const error = validateForm();
+  if (error) {
+    toast({
+      title: "Validation Error",
+      description: error,
+      variant: "destructive",
+    });
+    return;
+  }
+
+  setIsSubmitting(true);
+
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        access_key: import.meta.env.VITE_WEB3FORMS_KEY,
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+      }),
+    });
+
+    const data = await res.json();
+
+    if (!data.success) {
+      throw new Error(data.message || "Web3Forms failed");
     }
 
-    setIsSubmitting(true);
+    toast({
+      title: "Message Sent 🚀",
+      description: "Thanks for reaching out! I’ll reply soon.",
+    });
 
-    try {
-      // MAIN EMAIL
-      await emailjs.send(
-        SERVICE_ID,
-        TEMPLATE_ID,
-        {
-          name: formData.name,
-          email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
-        },
-        PUBLIC_KEY
-      );
+    setSent(true);
+    setFormData({
+      name: "",
+      email: "",
+      subject: "",
+      message: "",
+    });
+  } catch (err) {
+    console.error("Web3Forms Error:", err);
+    toast({
+      title: "Something went wrong",
+      description: "Please try again later.",
+      variant: "destructive",
+    });
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
-      // AUTO REPLY (optional)
-      try {
-        await emailjs.send(
-          SERVICE_ID,
-          AUTO_REPLY_TEMPLATE_ID,
-          {
-            to_email: formData.email,
-            user_name: formData.name,
-          },
-          PUBLIC_KEY
-        );
-      } catch {
-        // silently ignore auto-reply errors
-      }
-
-      toast({
-        title: "Message Sent 🚀",
-        description: "Thanks for reaching out! I’ll reply soon.",
-      });
-
-      setSent(true);
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-      });
-    } catch (err) {
-      console.error("EmailJS Error:", err);
-      toast({
-        title: "Something went wrong",
-        description: "Please try again later.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
 
   /* ================= UI ================= */
 
