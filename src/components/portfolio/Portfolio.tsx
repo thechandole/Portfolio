@@ -27,7 +27,7 @@ export const Portfolio = () => {
       ],
       image: EcomImage,
       liveUrl: "#",
-      githubUrl: "https://github.com/thechandole/akash-engineers",
+      githubUrl: "https://github.com/thechandole/Portfolio",
       status: "Live",
     },
     {
@@ -51,7 +51,7 @@ export const Portfolio = () => {
       ],
       image: TodoImage,
       liveUrl: "#",
-      githubUrl: "https://github.com/thechandole/akash-engineers",
+      githubUrl: "https://github.com/thechandole/Portfolio",
       status: "In Development",
     },
     {
@@ -69,7 +69,7 @@ export const Portfolio = () => {
       ],
       image: PortfolioImage,
       liveUrl: "#",
-      githubUrl: "https://github.com/thechandole/akash-engineers",
+      githubUrl: "https://github.com/thechandole/Portfolio",
       status: "Live",
     },
   ];
