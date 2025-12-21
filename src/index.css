@@ -1,0 +1,231 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Enable class-based dark mode (Tailwind v4 way) */
+@custom-variant dark (&:is(.dark *));
+
+/* =========================
+   DESIGN TOKENS (HSL ONLY)
+   ========================= */
+
+@layer base {
+  :root {
+    /* Core */
+    --background: 219 14% 97%;
+    --foreground: 214 19% 22%;
+
+    --card: 220 14% 96%;
+    --card-foreground: 214 19% 22%;
+
+    --primary: 214 19% 22%;
+    --primary-foreground: 219 14% 97%;
+
+    --secondary: 220 13% 91%;
+    --secondary-foreground: 214 19% 22%;
+
+    --muted: 220 13% 91%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 192 100% 50%;
+    --accent-foreground: 219 14% 97%;
+
+    --orange: 28 88% 64%;
+
+    --border: 220 13% 91%;
+    --ring: 192 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-accent: linear-gradient(
+      90deg,
+      hsl(var(--accent)),
+      hsl(var(--orange))
+    );
+
+    /* Shadows */
+    --shadow-card: 0 4px 20px -4px hsl(var(--primary) / 0.1);
+    --shadow-hover: 0 8px 30px -6px hsl(var(--accent) / 0.25);
+    --shadow-glow: 0 0 40px hsl(var(--accent) / 0.35);
+  }
+
+  /* ===== DARK MODE ===== */
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 47.4% 11.2%;
+    --card-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 192 100% 50%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --border: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+/* =========================
+   BASE STYLES
+   ========================= */
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    scroll-behavior: smooth;
+  }
+
+  .font-body {
+    font-family: "Inter", "Roboto", sans-serif;
+  }
+
+  .font-code {
+    font-family: "Fira Code", "Source Code Pro", monospace;
+  }
+
+  .font-heading {
+    font-family: "Poppins", "Inter", sans-serif;
+    font-weight: 600;
+  }
+}
+
+/* =========================
+   COMPONENTS & UTILITIES
+   ========================= */
+
+@layer components {
+  /* Cards */
+  .card-portfolio {
+    background: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-portfolio:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* Buttons */
+  .btn-hero {
+    background: var(--gradient-accent);
+    color: hsl(var(--primary-foreground));
+    border-radius: var(--radius);
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-hero:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .btn-outline {
+    border: 2px solid hsl(var(--accent));
+    color: hsl(var(--accent));
+    background: transparent;
+    padding: 0.5rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline:hover {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+
+  /* Gradient Text */
+  .text-gradient {
+    background: var(--gradient-accent);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  /* Section padding */
+  .section-padding {
+    padding: 5rem 1rem;
+  }
+
+  @media (min-width: 1024px) {
+    .section-padding {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  /* Skill bar */
+  .skill-bar {
+    height: 0.5rem;
+    background: hsl(var(--secondary));
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+
+  .skill-progress {
+    height: 100%;
+    background: var(--gradient-accent);
+    border-radius: 9999px;
+    transition: width 1s ease-out;
+  }
+
+  /* Technology Chips (🔥 FIXED PART 🔥) */
+  .tech-chip {
+    background: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+    border: 1px solid hsl(var(--border));
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-family: "Fira Code", monospace;
+  }
+
+  /* Animations */
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .delay-400 { animation-delay: 0.4s; }
+}
