@@ -1,4 +1,3 @@
-# React + TypeScript + Vite
 
 # Frontend Developer Portfolio
 
