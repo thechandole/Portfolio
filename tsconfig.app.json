@@ -9,16 +9,7 @@
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "isolatedModules": true,
-
-    /* 🔥 TS 6 FIX */
-    "ignoreDeprecations": "6.0",
-
-    /* 🔥 PATH ALIAS */
-    "baseUrl": "src",
-    "paths": {
-      "@/*": ["*"]
-    }
+    "isolatedModules": true
   },
   "include": ["src"]
 }
