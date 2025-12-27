@@ -1,4 +1,5 @@
 import { BrowserRouter,  Routes, Route} from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import Index from './pages/Index'
 import NotFound from './pages/NotFound'
 import { Toaster } from './components/ui/toaster'
@@ -29,6 +30,7 @@ function App() {
       </Routes>
 
     </BrowserRouter>
+    <Analytics />
     </ThemeProvider>
    </DeviceProvider>
    </TooltipProvider>
